@@ -1,25 +1,88 @@
-const inicioPage = ()=>{
+export const tasasDeCambio = {
+    USD: { EUR: 0.9, COP: 4000 },
+    EUR: { USD: 1.1, COP: 4500 },
+    COP: { USD: 0.00025, EUR: 0.00022 }
+};
+
+export const abrirConfiguracion = (contentPage, resultado) => {
+    if (document.querySelector('.modal-config')) return;
+
+    const modal = document.createElement("div");
+    modal.classList.add("modal-config");
+
+    const formConfig = document.createElement("form");
+    formConfig.classList.add("form-config");
+
+    const tituloConfig = document.createElement("h3");
+    tituloConfig.textContent = "Configuración de Tasas";
+    formConfig.appendChild(tituloConfig);
+
+    for (const origen in tasasDeCambio) {
+        for (const destino in tasasDeCambio[origen]) {
+            const label = document.createElement("label");
+            label.textContent = `${origen} → ${destino}: `;
+            label.classList.add("label-config");
+
+            const input = document.createElement("input");
+            input.type = "number";
+            input.step = "any";
+            input.min = "0";
+            input.value = tasasDeCambio[origen][destino];
+            input.name = `${origen}_${destino}`;
+            input.classList.add("input-config");
+
+            label.appendChild(input);
+            formConfig.appendChild(label);
+        }
+    }
+
+    const btnGuardar = document.createElement("button");
+    btnGuardar.type = "submit";
+    btnGuardar.textContent = "Guardar";
+    btnGuardar.classList.add("btn-guardar");
+    formConfig.appendChild(btnGuardar);
+
+    const btnCancelar = document.createElement("button");
+    btnCancelar.type = "button";
+    btnCancelar.textContent = "Cancelar";
+    btnCancelar.classList.add("btn-cancelar");
+    formConfig.appendChild(btnCancelar);
+
+    modal.appendChild(formConfig);
+    contentPage.appendChild(modal);
+
+    btnCancelar.addEventListener("click", () => {
+        contentPage.removeChild(modal);
+    });
+
+    formConfig.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(formConfig);
+        for (const [key, value] of formData.entries()) {
+            const [origen, destino] = key.split("_");
+            const tasaNueva = parseFloat(value);
+            if (!isNaN(tasaNueva) && tasaNueva > 0) {
+                tasasDeCambio[origen][destino] = tasaNueva;
+            }
+        }
+
+        contentPage.removeChild(modal);
+        resultado.textContent = "Tasas actualizadas correctamente.";
+    });
+};
+
+const inicioPage = () => {
     const contentPage = document.createElement('section');
-
-    const titulo = document.createElement('h2');
-    titulo.textContent = 'Convertir divisa';
-
-    contentPage.appendChild(titulo);
-
-document.addEventListener("DOMContentLoaded", () => {
-    const tasasDeCambio = {
-        USD: 1,
-        EUR: 0.85,
-        COP: 4000 
-    };
 
     const contenedor = document.createElement("div");
     contenedor.classList.add("formulario-container");
-    document.body.appendChild(contenedor);
+    contentPage.appendChild(contenedor);
 
     const formulario = document.createElement("div");
     formulario.classList.add("formulario");
-    
+
+    // Monto
     const labelMonto = document.createElement("label");
     labelMonto.setAttribute("for", "monto");
     labelMonto.textContent = "Monto:";
@@ -31,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     inputMonto.setAttribute("placeholder", "Ingrese monto");
     formulario.appendChild(inputMonto);
 
+    // Divisa Origen
     const labelDivisaOrigen = document.createElement("label");
     labelDivisaOrigen.setAttribute("for", "divisa-origen");
     labelDivisaOrigen.textContent = "Divisa Origen:";
@@ -40,7 +104,6 @@ document.addEventListener("DOMContentLoaded", () => {
     selectDivisaOrigen.setAttribute("id", "divisa-origen");
     formulario.appendChild(selectDivisaOrigen);
 
-    // Agregar opciones de divisas
     ["USD", "EUR", "COP"].forEach(divisa => {
         const optionOrigen = document.createElement("option");
         optionOrigen.value = divisa;
@@ -48,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
         selectDivisaOrigen.appendChild(optionOrigen);
     });
 
-    // Campo para seleccionar la divisa de destino
+    // Divisa Destino
     const labelDivisaDestino = document.createElement("label");
     labelDivisaDestino.setAttribute("for", "divisa-destino");
     labelDivisaDestino.textContent = "Divisa Destino:";
@@ -58,48 +121,57 @@ document.addEventListener("DOMContentLoaded", () => {
     selectDivisaDestino.setAttribute("id", "divisa-destino");
     formulario.appendChild(selectDivisaDestino);
 
-    // Agregar opciones de divisas
     ["USD", "EUR", "COP"].forEach(divisa => {
-        const optionFinal = document.createElement("option");
-        optionFinal.value = divisa;
-        optionFinal.textContent = divisa;
-        selectDivisaDestino.appendChild(optionFinal);
+        const optionDestino = document.createElement("option");
+        optionDestino.value = divisa;
+        optionDestino.textContent = divisa;
+        selectDivisaDestino.appendChild(optionDestino);
     });
 
-    // Botón para realizar la conversión
+    // Botón Convertir
     const botonConvertir = document.createElement("button");
     botonConvertir.setAttribute("id", "convertir");
     botonConvertir.textContent = "Convertir";
     formulario.appendChild(botonConvertir);
 
-    // Elemento para mostrar el resultado
+    // Resultado
     const resultado = document.createElement("p");
     resultado.setAttribute("id", "resultado");
     resultado.textContent = "Resultado: -";
     formulario.appendChild(resultado);
 
-    // Agregar el formulario al contenedor
     contenedor.appendChild(formulario);
 
-    // Lógica para convertir el monto ingresado
+    // Función para convertir divisa usando tasas anidadas
     const convertirDivisa = () => {
         const monto = parseFloat(inputMonto.value);
-        if (isNaN(monto) || monto <= 0 ) {
+        const origen = selectDivisaOrigen.value;
+        const destino = selectDivisaDestino.value;
+
+        if (isNaN(monto) || monto <= 0) {
             resultado.textContent = "Por favor, ingresa un monto válido.";
             return;
         }
 
-        const tasaOrigen = tasasDeCambio[selectDivisaOrigen.value];
-        const tasaDestino = tasasDeCambio[selectDivisaDestino.value];
-        const resultadoConvertido = (monto * tasaDestino) / tasaOrigen;
+        if (origen === destino) {
+            resultado.textContent = "La moneda de origen y destino no pueden ser iguales.";
+            return;
+        }
 
-        resultado.textContent = ` = ${resultadoConvertido.toFixed(2)} ${selectDivisaDestino.value}`;
+        if (!tasasDeCambio[origen] || !tasasDeCambio[origen][destino]) {
+            resultado.textContent = `No hay tasa definida para convertir de ${origen} a ${destino}.`;
+            return;
+        }
+
+        const tasa = tasasDeCambio[origen][destino];
+        const resultadoConvertido = monto * tasa;
+
+        resultado.textContent = `${monto} ${origen} = ${resultadoConvertido.toFixed(2)} ${destino}`;
     };
 
-    // Añadir el evento de clic al botón de convertir
     botonConvertir.addEventListener("click", convertirDivisa);
-});
-    return contentPage;
-}
+
+    return { contentPage, resultado };
+};
 
 export default inicioPage;

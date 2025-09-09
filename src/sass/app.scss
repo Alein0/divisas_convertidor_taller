@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #051F20 ;
+  color: #ffffff;
+  padding: 20px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #169832;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 6px;
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+
+    &:hover {
+      color: #000d03;
+    }
+  }
+}
+
+/* Contenedor principal */
+.formulario-container {
+  background-color: #235347;
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Formulario */
+.formulario {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  input,
+  select {
+    margin-top: 0.3rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+
+  }
+
+  button#convertir {
+    margin-top: 1.5rem;
+    padding: 0.7rem;
+    background-color: #009900;
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: #004102;
+    }
+  }
+
+  p#resultado {
+    margin-top: 1.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-height: 1.5em;
+  }
+}
+
+/* Modal configuración */
+.modal-config {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.form-config {
+  background-color: #163832;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 300px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.label-config {
+  font-weight: 600;
+  margin-top: 0.8rem;
+  display: block;
+}
+
+.input-config {
+  margin-left: 0.5rem;
+  width: 100px;
+  padding: 0.3rem 0.5rem;
+  font-size: 1rem;
+  border: 1.5px solid #ffffff;
+  border-radius: 4px;
+}
+
+.btn-guardar {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  background-color: #008407;
+  color: white;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #003901;
+  }
+}
+
+.btn-cancelar {
+  margin-top: 1rem;
+  margin-left: 0.8rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  background-color: #ffffff;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #757575;
+  }
+}
+
+/* Responsive mobile-first */
+@media (max-width: 480px) {
+  .formulario-container {
+    max-width: 100%;
+    padding: 1rem;
+  }
+
+  .header {
+    padding: 1rem;
+    h1 {
+      font-size: 1.2rem;
+    }
+    button {
+      font-size: 1.5rem;
+    }
+  }
+}

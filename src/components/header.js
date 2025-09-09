@@ -1,4 +1,4 @@
-const header = () => {
+const header = (onConfigClick) => {
     const cabecera = document.createElement('header');
     cabecera.classList.add('header');
 
@@ -7,17 +7,15 @@ const header = () => {
     iconoMenu.classList.add('material-symbols-outlined');
     iconoMenu.textContent = 'settings';
     menuBtn.appendChild(iconoMenu);
-    menuBtn.addEventListener('click', () => {
-        const menuContent = document.getElementById('menuPrincipal');
-        menuContent.classList.add('open');
-    });
+
+    menuBtn.addEventListener('click', onConfigClick);
 
     const titulo = document.createElement('h1');
-    titulo.textContent = 'Currency Converter';
+    titulo.textContent = 'Convertidor de divisa';
 
     cabecera.appendChild(titulo);
     cabecera.appendChild(menuBtn);
-    
+
     return cabecera;
 };
 

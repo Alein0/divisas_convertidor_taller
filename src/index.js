@@ -2,24 +2,12 @@ import './sass/app.scss';
 
 import header from './components/header.js';
 
-import inicioPage from './pages/inicioPage.js';
-import ajustePage from './pages/ajustePage.js';
+import inicioPage, { abrirConfiguracion } from './pages/inicioPage.js';
 
-/*
-const routesPages = (namePage) => {
-    const content = document.getElementById('content-page');
-    content.innerHTML = '';
-    switch (namePage) {
-        case 'ajustePage':
-            content.appendChild(ajustePage());
-            break;
-        default: //'Responsive' | 'defaul'
-            content.appendChild(inicioPage());
-            break;
-    }
-}
-*/
+const { contentPage, resultado } = inicioPage();
 
-page.appendChild(header());
-page.appendChild(inicioPage());
-routesPages('default');
+const cabecera = header(() => abrirConfiguracion(contentPage, resultado));
+
+page.appendChild(cabecera);
+page.appendChild(contentPage);
+//routesPages('default');
